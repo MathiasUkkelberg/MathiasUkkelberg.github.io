@@ -9,56 +9,36 @@ redirect_from:
 
 {% include base_path %}
 
-Education
-======
-* Ph.D in Version Control Theory, GitHub University, 2018 (expected)
-* M.S. in Jekyll, GitHub University, 2014
-* B.S. in GitHub, GitHub University, 2012
+## Education
 
-Work experience
-======
-* Spring 2024: Academic Pages Collaborator
-  * GitHub University
-  * Duties includes: Updates and improvements to template
-  * Supervisor: The Users
+**MSc (Sivilingeniør), Marine Technology, NTNU, Trondheim** · Aug 2024 – June 2029
+- Third year. Specialization: Marine Systems Design.
 
-* Fall 2015: Research Assistant
-  * GitHub University
-  * Duties included: Merging pull requests
-  * Supervisor: Professor Hub
+**Meråker upper secondary school** · 2019 – 2022
+- National cross-country skiing programme (natural sciences with elite sport).
 
-* Summer 2015: Research Assistant
-  * GitHub University
-  * Duties included: Tagging issues
-  * Supervisor: Professor Git
-  
-Skills
-======
-* Skill 1
-* Skill 2
-  * Sub-skill 2.1
-  * Sub-skill 2.2
-  * Sub-skill 2.3
-* Skill 3
+## Experience
 
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Service and leadership
-======
-* Currently signed in to 43 different slack teams
+**Workshop mechanic, bikes and skis (part-time), Axel Bruun Sport, Trondheim** · Apr 2025 – present
+- Drivetrains, hydraulic brakes, suspension and bearings.
+
+**Patrol soldier, reconnaissance, Norwegian Armed Forces, Telemark Battalion, Rena** · June 2023 – July 2024
+- Sniper/scout in a small, independent reconnaissance patrol, with high demands on planning, precision, execution and reporting.
+
+**Conscript squad leader, Norwegian Armed Forces, His Majesty the King's Guard, Huseby** · Aug 2022 – June 2023
+- Led a squad of 8 soldiers: training, follow-up and day-to-day leadership.
+
+## Positions of responsibility
+
+**Board member, ski touring and outdoor group, Marine Technology student association** · 2024 – 2026
+- Planned and led trips; responsible for route choice, weather, safety and avalanche risk assessment.
+
+## Skills
+
+**Engineering and software**
+- Claude Code and other AI tools for programming, CAD, analysis and documentation.
+- build123d (parametric CAD in Python), Python, JavaScript/Node.js, Git/GitHub, Excel, LaTeX.
+
+## Languages
+
+**Norwegian** (native) · **English** (fluent) · **German** (intermediate)
