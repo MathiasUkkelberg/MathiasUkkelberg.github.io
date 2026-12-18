@@ -1,0 +1,18 @@
+{%- comment -%} Project card. Usage: include project-card.html project=p (p = a portfolio document). Flush-left and whitespace-trimmed so it renders as one line, safe inside Markdown. {%- endcomment -%}
+{%- assign pc = include.project -%}
+<article class="project-card"><a class="project-card__link" href="{{ pc.url | relative_url }}">
+{%- if pc.header.teaser -%}
+<img class="project-card__img" src="{{ pc.header.teaser | prepend: '/images/' | relative_url }}" alt="{{ pc.teaser_alt | escape }}" loading="lazy" width="900" height="600">
+{%- endif -%}
+<div class="project-card__body"><h3 class="project-card__title">{{ pc.title }}</h3>
+{%- if pc.excerpt -%}<p class="project-card__excerpt">{{ pc.excerpt | markdownify | strip_html | strip }}</p>{%- endif -%}
+<p class="project-card__meta">
+{%- if pc.status -%}<span class="status-badge">{{ pc.status }}</span>{%- endif -%}
+{%- if pc.credit -%} <span class="project-card__credit">{{ pc.credit }}</span>{%- endif -%}
+</p>
+{%- if pc.tags and pc.tags.size > 0 -%}
+<ul class="project-card__tags">
+{%- for t in pc.tags -%}<li>{{ t }}</li>{%- endfor -%}
+</ul>
+{%- endif -%}
+</div></a></article>

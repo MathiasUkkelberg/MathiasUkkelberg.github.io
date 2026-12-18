@@ -16,7 +16,7 @@ All pages on this site. An [XML sitemap]({{ base_path }}/sitemap.xml) is also av
 {% if site.portfolio.size > 0 %}
 ## Projects
 
-{% for p in site.portfolio %}
+{% assign projects = site.portfolio | sort: "order" %}{% for p in projects %}
 - [{{ p.title }}]({{ p.url | relative_url }})
 {% endfor %}
 {% endif %}

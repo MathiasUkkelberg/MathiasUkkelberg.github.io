@@ -1,0 +1,13 @@
+# External base URLs. This is the only place they are defined.
+# Tor may move his site after 2027-01-01: update here only.
+tor:
+  name: "Tor Markus Tønnessen"
+  github: "https://github.com/TorMT"
+  portfolio: "https://tormt.github.io/FolkNettside-v2/#/portfolio"
+  projects: "https://tormt.github.io/FolkNettside-v2/#/projects/"   # + tor_slug
+  demos: "https://tormt.github.io/FolkNettside-v2/assets/demos/"    # + tor_slug + "/index.html"
+  simulator: "https://tormt.github.io/FolkNettside-v2/assets/demos/dykkecomputer/simulator.html"
+  dive_map: "https://tormt.github.io/FolkNettside-v2/#/diverse/diving"
+  mount_report: "https://tormt.folk.ntnu.no/diverse/portfolio/files/dive-computer-mount.pdf"
+  sta_files: "https://tormt.folk.ntnu.no/diverse/STA-plate/"
+strekkfisk_viewer: "https://mathiauk.folk.ntnu.no/strekkfisk/"

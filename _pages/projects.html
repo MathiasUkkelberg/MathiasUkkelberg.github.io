@@ -1,0 +1,14 @@
+---
+layout: archive
+title: "Projects"
+permalink: /projects/
+author_profile: true
+redirect_from:
+  - /portfolio/
+---
+
+<p>Hardware and software projects, subsea and diving first. Each entry shows its current stage honestly.</p>
+
+{% assign projects = site.portfolio | sort: "order" %}<div class="project-grid">{% for p in projects %}{% include project-card.html project=p %}{% endfor %}</div>
+
+<p>The diving projects are co-created 50/50 with <a href="{{ site.data.links.tor.portfolio }}">Tor Markus Tønnessen</a>. They are in development and planned to be finished in January 2027. Prototype — not validated for diving use.</p>

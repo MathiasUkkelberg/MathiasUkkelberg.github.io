@@ -1,0 +1,11 @@
+{%- comment -%} Top-of-page strip for project pages: status badge, credit, tags (from page front matter). {%- endcomment -%}
+<div class="project-meta"><p class="project-card__meta">
+{%- if page.status -%}<span class="status-badge">{{ page.status }}</span>{%- endif -%}
+{%- if page.credit -%} <span class="project-card__credit">{{ page.credit }}</span>{%- endif -%}
+</p>
+{%- if page.tags and page.tags.size > 0 -%}
+<ul class="project-card__tags">
+{%- for t in page.tags -%}<li>{{ t }}</li>{%- endfor -%}
+</ul>
+{%- endif -%}
+</div>

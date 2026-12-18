@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Custom components (Phase 2): footer, project cards, badges, tags, figures.
+   Uses only theme CSS variables so dark mode works. The only fixed colour is
+   the navy status badge.
+   ========================================================================== */
+
+/* Footer: unpinned at all widths (bumpIt in _main.js sets margin-bottom: 0) */
+.page__footer {
+  position: relative;
+  bottom: auto;
+}
+
+/* Card grid */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5em 0;
+}
+
+.project-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--global-border-color);
+  border-radius: 6px;
+  background-color: var(--global-bg-color);
+  transition: border-color 0.2s ease;
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--global-link-color);
+  }
+}
+
+/* Card children are scoped under .project-card so they outrank the theme's
+   .page__content p / li / a rules (specificity 0,1,1). */
+.project-card .project-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--global-text-color);
+  text-decoration: none;
+
+  &:hover,
+  &:focus,
+  &:visited {
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+
+  &:hover img {
+    box-shadow: none;
+  }
+}
+
+.project-card .project-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+.project-card .project-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 0.8em;
+}
+
+.page__content .project-card .project-card__title,
+.project-card .project-card__title {
+  margin: 0 0 0.4em;
+  padding: 0;
+  border: 0;
+  font-size: 1.05em;
+  line-height: 1.3;
+  color: var(--global-text-color);
+}
+
+.project-card .project-card__excerpt {
+  margin: 0 0 0.6em;
+  text-indent: 0;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--global-text-color);
+}
+
+/* Badge + credit line (shared by cards and the project-meta strip) */
+.project-card .project-card__meta,
+.project-meta .project-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 0.6em;
+  margin: 0 0 0.6em;
+  text-indent: 0;
+  font-size: 0.8em;
+  line-height: 1.4;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  background-color: #0b3c5d;
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.project-card__credit {
+  color: var(--global-text-color);
+}
+
+/* Tags: inline pills */
+.project-card .project-card__tags,
+.project-meta .project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-block;
+    margin: 0;
+    padding: 0.1em 0.5em;
+    border: 1px solid var(--global-border-color);
+    border-radius: 4px;
+    font-size: 0.7em;
+    line-height: 1.5;
+    color: var(--global-text-color);
+  }
+}
+
+/* Top-of-page strip on project pages */
+.project-meta {
+  margin-bottom: 1em;
+
+  .project-card__meta {
+    font-size: 0.9em;
+  }
+
+  .project-card__tags {
+    margin-top: 0;
+  }
+
+  .project-card__tags li {
+    font-size: 0.75em;
+  }
+}
+
+/* Image gallery on project pages */
+.project-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1em 0 1.5em;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-figure {
+    margin: 0;
+  }
+}
+
+.project-figure {
+  display: block;
+  margin: 1em 0 1.5em;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--global-border-color);
+  }
+
+  figcaption {
+    margin: 0.4em 0 0;
+    font-size: 0.8em;
+    line-height: 1.4;
+    color: var(--global-text-color);
+  }
+}
+
+/* Project log tables: keep dates on one line */
+.page__content td:first-child {
+  white-space: nowrap;
+}
+
+/* Buttons in page content: no link underline; readable secondary buttons */
+.page__content .btn,
+.page__content .btn:hover {
+  text-decoration: none;
+}
+.page__content .btn--inverse {
+  color: var(--global-text-color) !important;
+  border: 1px solid var(--global-text-color) !important;
+  background-color: transparent;
+}
+.page__content .btn--inverse:hover {
+  color: #fff !important;
+  background-color: var(--global-base-color);
+  border-color: var(--global-base-color) !important;
+}
