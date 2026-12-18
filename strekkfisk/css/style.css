@@ -1,0 +1,734 @@
+/* Én palett for hele siden:
+   aksent (signaloransje, samme som markøren på båten), drivverk (turkis), last (varm rød/oransje).
+   Paneler i mørkt, halvgjennomsiktig glass med lys tekst over en mørk havblå bakgrunn. */
+:root {
+  --bg-deep: #0b1e33;
+  --bg-mid: #12304f;
+  --bg-glow: #1d4a73;
+  --glass: rgba(10, 25, 45, 0.7);
+  --glass-strong: rgba(10, 25, 45, 0.86);
+  --glass-line: rgba(160, 200, 235, 0.16);
+  --tile: rgba(255, 255, 255, 0.06);
+  --text: #eaf2f9;
+  --muted: #9fb6cc;
+  --accent: #ff8a2a;
+  --accent-ink: #1a1206;
+  --drive: #2ec4b6;
+  --load: #ff6a3d;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  /* Typeskala (Barlow): 13 / 15 / 17 / 20 / 26 */
+  --fs-xs: 13px;
+  --fs-s: 15px;
+  --fs-m: 17px;
+  --fs-l: 20px;
+  --fs-xl: 26px;
+  --fade: 180ms ease;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--fs-m);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Alle tall står i faste kolonner, så de ikke hopper når de teller */
+dd, output, .app-screen, .load-label, .label, #chapters { font-variant-numeric: tabular-nums;
+}
+
+/* Scenene ligger oppå hverandre og tones over i hverandre */
+.view {
+  position: fixed;
+  inset: 0;
+}
+
+/* Enhetsscenen: gjennomsiktig canvas over en havblå gradient med glød bak modellen */
+#viewer {
+  background: radial-gradient(ellipse 55% 65% at var(--glow-x) var(--glow-y),
+    var(--bg-glow) 0%, var(--bg-mid) 50%, var(--bg-deep) 100%);
+}
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-line);
+  box-shadow: 0 6px 24px rgba(0, 8, 20, 0.35);
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: radial-gradient(ellipse 55% 65% at 50% 50%, var(--bg-glow), var(--bg-deep));
+  color: var(--muted);
+  font-size: var(--fs-s);
+  z-index: 10;
+}
+
+#loading p { margin: 0; }
+
+.loading-title {
+  color: var(--text);
+  font-size: var(--fs-l);
+  font-weight: 600;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+body.ready #loading { display: none; }
+
+/* Tekstboks til venstre (mobil: øverst), så den ikke dekker modellen */
+#caption {
+  position: fixed;
+  top: 28px;
+  left: 28px;
+  width: 348px;
+  padding: 20px 22px 22px;
+  border-radius: 16px;
+  z-index: 3;
+}
+
+#caption .chapter-no {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#caption h1 {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+#caption .text {
+  margin: 10px 0 0;
+  color: #d5e2ee;
+  font-size: var(--fs-m);
+  line-height: 1.45;
+}
+
+/* Rolig overgang mellom kapitlene: teksten tones ut og inn */
+#caption .chapter-no, #caption h1, #caption .text { transition: opacity var(--fade); }
+#caption.fading .chapter-no, #caption.fading h1, #caption.fading .text { opacity: 0; }
+
+#counters:not([hidden]), #keyfigures:not([hidden]) { animation: appear 320ms ease both; }
+
+@keyframes appear { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #caption .chapter-no, #caption h1, #caption .text { transition: none; }
+  #counters:not([hidden]), #keyfigures:not([hidden]) { animation: none; }
+}
+
+#caption .text:empty { display: none; }
+
+#counters, #keyfigures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 16px 0 0;
+}
+
+#counters { gap: 8px; }
+
+#counters div {
+  padding: 10px 12px 9px;
+  border-radius: 10px;
+  background: var(--tile);
+}
+
+#counters dt, #keyfigures dt {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+#counters dd, #keyfigures dd {
+  margin: 2px 0 0;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Nøkkeltallene som en rolig liste med tynne skillelinjer, ikke kort */
+#keyfigures { column-gap: 22px; }
+
+#keyfigures div {
+  padding: 9px 0 8px;
+  border-top: 1px solid var(--glass-line);
+}
+
+/* Tallene i samme farge som delene de hører til: lengden fra drivverket, lasten fra vantet */
+#counters .drive { box-shadow: inset 3px 0 0 var(--drive); }
+#counters .drive dd { color: var(--drive); }
+#counters .load { box-shadow: inset 3px 0 0 var(--load); }
+#counters .load dd { color: var(--load); }
+
+#keyfigures dd { font-size: var(--fs-l); }
+
+#counters[hidden], #keyfigures[hidden] { display: none; }
+
+/* Språkvelger «NO | EN» øverst til høyre (mobil: i hjørnet av tekstboksen).
+   Over lasteskjermen og reservesiden, så språket kan velges med en gang. */
+#lang {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  z-index: 21;
+}
+
+#lang button {
+  position: relative;
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+#lang button + button::before {   /* skillestreken i «NO | EN» */
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--muted);
+  opacity: 0.5;
+}
+
+#lang button:hover { color: var(--text); }
+#lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+body.figure-mode #lang { display: none; }
+
+/* Utforsk selv */
+#explore {
+  position: fixed;
+  right: 28px;
+  top: 72px;
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-size: var(--fs-s);
+  z-index: 3;
+}
+
+#explore[hidden] { display: none; }
+
+#explore label {
+  display: grid;
+  grid-template-columns: 82px 150px auto;
+  align-items: center;
+  gap: 8px;
+}
+
+#explore label.check { display: flex; }
+
+#explore input { accent-color: var(--accent); }
+
+#explore output { min-width: 64px; color: var(--muted); }
+
+/* Kontroller nederst */
+#controls {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(1100px, calc(100% - 32px));
+  padding: 8px 10px;
+  border-radius: 999px;
+  z-index: 4;
+}
+
+#controls button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#controls button:hover { background: rgba(255, 255, 255, 0.08); }
+
+#controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#play {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+}
+
+#chapters {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+#chapters button { padding: 6px 9px; }
+
+#chapters button.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+#chapters .short { display: none; }
+
+#progress {
+  position: relative;
+  flex: 1;
+  min-width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+
+#progress-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+#explore-btn {
+  flex: none;
+  padding: 8px 14px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  font-weight: 600 !important;
+}
+
+body.exploring #explore-btn {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+}
+
+footer {
+  position: fixed;
+  right: 16px;
+  bottom: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  z-index: 2;
+}
+
+/* Appen på mobilen: generisk telefonramme nede til venstre (mobil: stripe nederst) */
+#app {
+  position: fixed;
+  left: 28px;
+  bottom: 104px;
+  width: 224px;
+  padding: 10px;
+  border-radius: 30px;
+  border: 2px solid rgba(200, 225, 245, 0.28);
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.app-screen {
+  display: grid;
+  gap: 10px;
+  padding: 18px 12px 14px;
+  border-radius: 22px;
+  background: rgba(4, 14, 28, 0.75);
+  font-size: var(--fs-xs);
+}
+
+.app-screen::before {   /* høyttalerspalte øverst, uten merkevare */
+  content: "";
+  justify-self: center;
+  width: 46px;
+  height: 5px;
+  margin: -8px 0 2px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.app-head, .app-heel, .app-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app-name { font-weight: 600; font-size: var(--fs-s); }
+
+.app-link {   /* tilkoblet */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--drive);
+  box-shadow: 0 0 6px var(--drive);
+}
+
+.app-heel {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--tile);
+  color: var(--muted);
+}
+
+.app-heel b { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.app-shroud {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--tile);
+}
+
+.app-side { font-weight: 600; font-size: 14px; }
+
+.app-status {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+.app-status.slack { background: var(--accent); color: var(--accent-ink); }
+.app-status.adjusting { background: rgba(46, 196, 182, 0.18); color: var(--drive); }
+.app-status.adjusted { background: var(--drive); color: #04211e; }
+
+.app-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.app-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+}
+
+.app-pre {   /* forspenning */
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+  opacity: 0.55;
+}
+
+.app-vals { align-items: baseline; }
+
+/* Forstaget og mastetrimmen synes bare i havn (kapittelet om mastetrim) */
+.app-screen:not(.with-rig) .app-forestay, .app-screen:not(.with-rig) .app-trim { display: none; }
+.app-kn { font-size: 18px; font-weight: 600; }
+.app-mm { color: var(--drive); }
+
+body.figure-mode #app { display: none; }
+
+/* Lupe på mastetoppen i havn: forstørret utsnitt med skyggen av masten og målepilen.
+   Øverst til høyre over forstaget (mobil: til venstre over akterstaget). */
+.loupe-wrap {
+  position: absolute;
+  top: 76px;
+  right: 56px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.loupe-wrap[hidden] { display: none; }
+
+.loupe {
+  width: 232px;
+  height: 232px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(234, 242, 249, 0.85);
+  box-shadow: 0 6px 24px rgba(0, 8, 20, 0.35);
+}
+
+.loupe canvas { display: block; }
+
+.loupe-text {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  padding: 6px 14px 7px;
+  border-radius: 12px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-line);
+  white-space: nowrap;
+}
+
+.loupe-text span { color: var(--muted); font-size: var(--fs-xs); font-weight: 500; }
+.loupe-text b { color: var(--accent); font-size: var(--fs-l); font-weight: 600; }
+
+.loupe-leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.loupe-leader line, .loupe-leader circle {
+  fill: none;
+  stroke: rgba(234, 242, 249, 0.85);
+  stroke-width: 1.5;
+}
+
+/* Etiketter (CSS2DRenderer) */
+.labels {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.label-anchor {
+  width: 0;
+  height: 0;
+}
+
+.label-anchor::before {   /* prikk på delen */
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.leader {
+  position: absolute;
+  overflow: visible;
+  width: 1px;
+  height: 1px;
+}
+
+.leader line {
+  stroke: var(--text);
+  stroke-width: 1;
+  opacity: 0.65;
+}
+
+.label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px 2px 2px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-line);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.label .num {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Last i vantene på båten: i samme farge som vantet (--load-color settes i boat.js) */
+.load-label {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--load-color, var(--glass-line));
+  color: var(--load-color, var(--text));
+  font-size: var(--fs-s);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Figurer til rapporten (?figur=...): bare modellen, hvit bakgrunn og mørke etiketter til PDF */
+body.figure-mode #caption, body.figure-mode #controls, body.figure-mode footer { display: none; }
+body.figure-mode #viewer { background: #fff; }
+body.figure-mode .label { background: rgba(255, 255, 255, 0.92); border-color: transparent; color: #1d2228; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
+body.figure-mode .label .num { background: #1d2228; color: #fff; }
+body.figure-mode .leader line { stroke: #1d2228; opacity: 0.6; }
+body.figure-mode .label-anchor::before { background: #1d2228; }
+
+/* Uten WebGL: figurene */
+#fallback {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  padding: 24px 16px 60px;
+  background: var(--bg-deep);
+  z-index: 20;
+}
+
+#fallback[hidden] { display: none; }
+
+#fallback h1, #fallback p { max-width: 760px; margin-inline: auto; }
+
+#fallback figure { max-width: 760px; margin: 24px auto; }
+
+#fallback figcaption { color: var(--muted); margin-top: 6px; }
+
+#fallback img { width: 100%; height: auto; background: #fff; border-radius: 8px; }
+
+/* Smal laptop: bare nummer på kapittelknappene, så framdriftslinjen får plass */
+@media (max-width: 1180px) {
+  #chapters .long { display: none; }
+  #chapters .short { display: inline; }
+}
+
+/* Mobil */
+@media (max-width: 700px) {
+  #caption {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    padding: 13px 15px 14px;
+  }
+
+  #caption h1 { font-size: var(--fs-l); }
+  #lang {
+    top: 17px;
+    right: 17px;
+    padding: 2px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  #lang button { padding: 3px 9px; }
+  #caption .chapter-no { margin-bottom: 3px; }
+  #caption .text { font-size: var(--fs-s); line-height: 1.4; margin-top: 5px; }
+  #counters, #keyfigures { margin-top: 10px; }
+  #counters div { padding: 7px 10px 6px; }
+  #counters dd { font-size: var(--fs-l); }
+  #keyfigures div { padding: 6px 0 5px; }
+  #keyfigures dd { font-size: 16px; }
+
+  #controls {
+    bottom: 22px;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    border-radius: 18px;
+  }
+
+  #chapters .long { display: none; }
+  #chapters .short { display: inline; }
+  /* 8 kapitler, spill av og «Utforsk selv» på én linje på 390 px */
+  #chapters { gap: 1px; }
+  #chapters button { padding: 6px 6px; }
+  #explore-btn { padding: 8px 10px !important; }
+  #progress { order: 5; flex-basis: 100%; }
+
+  #explore {
+    top: auto;
+    bottom: 132px;
+    left: 12px;
+    right: 12px;
+  }
+
+  #explore label { grid-template-columns: 76px 1fr auto; }
+
+  footer { right: 0; left: 0; text-align: center; }
+
+  /* appen som smal stripe over kontrollene */
+  #app {
+    left: 12px;
+    right: 12px;
+    bottom: 118px;
+    width: auto;
+    padding: 4px;
+    border-radius: 16px;
+  }
+
+  .app-screen {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+
+  .app-screen::before, .app-name, .app-link { display: none; }
+  .app-head { display: none; }
+  .app-heel { grid-column: 1 / -1; padding: 2px 6px; }
+  .app-shroud { gap: 3px; padding: 5px 6px; }
+  /* i havn: krengning og mastetrim side om side, forstaget over hele bredden */
+  .app-screen.with-rig .app-heel { grid-column: auto; }
+  .app-shroud { order: 1; }
+  .app-forestay { order: 2; grid-column: 1 / -1; }
+
+  .loupe-wrap { top: 150px; left: 14px; right: auto; gap: 6px; }
+  .loupe { width: 128px; height: 128px; }
+  .loupe-text { padding: 3px 10px 4px; border-radius: 10px; }
+  .loupe-text b { font-size: var(--fs-s); }
+  .app-kn { font-size: 15px; }
+
+  /* bare nummeret på etikettene; navnene står i figur 3 i rapporten */
+  .label .name { display: none; }
+  .label { padding-right: 2px; }
+}
+
+/* Tilbakelenke til prosjektsiden (portefølje) */
+footer a { color: inherit; text-decoration: underline; }
+@media (max-width: 700px) {
+  footer .sep, footer [data-i18n="footer"] { display: none; }
+}

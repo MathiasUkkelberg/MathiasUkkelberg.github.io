@@ -47,7 +47,9 @@ Large-screen dive computers with tank pressure readout are expensive and closed.
 - PCB rev D: 4-layer main board and 2-layer sensor board, 0 DRC errors, ready for JLCPCB.
 - Finding: the aluminium housing blocks the 38 kHz tank signal, Bluetooth and GPS, so we chose a POM middle ring.
 
-## Images
+## 3D model and images
+
+{% include model-viewer.html src="/models/dive-computer-rev-b3.glb" poster="projects/dive-computer/rev-b3-housing.webp" alt="Interactive 3D model of the dive computer housing rev B3" camera_orbit="30deg 75deg auto" caption="Housing rev B3 (120 parts)." %}
 
 <div class="project-gallery" markdown="0">
 {% include figure.html src="projects/dive-computer/rev-b3-housing.webp" alt="Dive computer housing rev B3: dark aluminium bezel with a lens over the display, POM middle ring and red buttons" caption="Housing rev B3, ready to order." %}

@@ -47,7 +47,9 @@ Commercial technical-diving scooters cost NOK 15,000–130,000 and are rated for
 - CAD balance: 6.27 kg, 6.17 L, net +0.06 kg in seawater with 0.69 kg lead; CG 3.7 mm aft of CB.
 - Finding: air trapped in printed parts can cost 0.24–0.48 kg of buoyancy at 40 m, so wet parts must be printed solid or drained.
 
-## Images
+## 3D model and images
+
+{% include model-viewer.html src="/models/dpv-rev-a2.glb" poster="projects/dpv/rev-a2-render.webp" alt="Interactive 3D model of the DPV rev A2" orientation="0deg -90deg 0deg" caption="CAD start model rev A2 (32 parts)." %}
 
 {% include figure.html src="projects/dpv/rev-a2-render.webp" alt="CAD render of the DPV rev A2: orange printed nose, grey PVC pressure tube, black handle with red trigger, white POM rear plug and orange nozzle" caption="Start model rev A2 (typical dimensions)." %}
 

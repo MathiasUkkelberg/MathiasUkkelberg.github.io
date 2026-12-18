@@ -47,7 +47,9 @@ A twin-tank wing mounted on one cylinder has nothing to rest against at the side
 - A hand calculation at the STA edge gives SF ≈ 4 (ABS); the FEA minimum of 0.62 is an edge singularity at the fixture.
 - Six parts, each at most 173 × 200 × 42 mm, joined with 20 × M4 bolts and 6 dowel pins, no glue, and 0 interference.
 
-## Images
+## 3D model and images
+
+{% include model-viewer.html src="/models/sta-plate-v04.glb" poster="projects/sta-plate/v04-assembled.webp" alt="Interactive 3D model of the STA plate v0.4, assembled" camera_orbit="30deg 75deg auto" caption="Print-ready v0.4: six printed parts, assembled." %}
 
 <div class="project-gallery" markdown="0">
 {% include figure.html src="projects/sta-plate/v04-assembled.webp" alt="STA plate v0.4 assembled, seen at an angle: six coloured printed parts with ribs and D12-style curved edges" caption="Print-ready v0.4, assembled (CAD render)." %}

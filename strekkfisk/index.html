@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- All synlig tekst fylles inn fra js/i18n.js (data-i18n og data-i18n-attr) -->
+  <title>Self-adjusting turnbuckle</title>
+  <meta name="description" content="Animation of a motorised turnbuckle that adjusts the shroud by itself and measures length and load.">
+  <link rel="canonical" href="https://mathiasukkelberg.github.io/strekkfisk/">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/index.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <div id="boat-view" class="view"></div>
+    <div id="viewer" class="view"></div>
+  </div>
+
+  <div id="loading"><p class="loading-title" data-i18n="loading.title"></p><div class="spinner" aria-hidden="true"></div><p class="loading-text" data-i18n="loading.text"></p></div>
+
+  <div id="lang" class="glass" role="group" data-i18n-attr="aria-label: language"></div>
+
+  <section id="caption" class="glass" aria-live="polite">
+    <p class="chapter-no"></p>
+    <h1></h1>
+    <p class="text"></p>
+    <dl id="counters">
+      <div class="drive"><dt data-i18n="counters.length"></dt><dd id="count-length"></dd></div>
+      <div class="load"><dt data-i18n="counters.load"></dt><dd id="count-load"></dd></div>
+    </dl>
+    <dl id="keyfigures"></dl>
+  </section>
+
+  <aside id="app" class="glass" data-i18n-attr="aria-label: app.aria"></aside>
+
+  <section id="explore" class="glass" hidden>
+    <label><span data-i18n="explore.length"></span> <input id="ex-length" type="range" min="-30" max="30" step="0.1" value="0"><output></output></label>
+    <label><span data-i18n="explore.exploded"></span> <input id="ex-explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <label class="check"><input id="ex-section" type="checkbox"> <span data-i18n="explore.section"></span></label>
+    <label class="check"><input id="ex-transparent" type="checkbox"> <span data-i18n="explore.transparent"></span></label>
+  </section>
+
+  <nav id="controls" class="glass">
+    <button id="play"></button>
+    <div id="chapters" role="group" data-i18n-attr="aria-label: controls.chapters"></div>
+    <div id="progress" data-i18n-attr="title: controls.progress"><div id="progress-bar"></div></div>
+    <button id="explore-btn" data-i18n="explore.button"></button>
+  </nav>
+
+  <footer><a id="back-link" href="/projects/turnbuckle/" data-i18n="back"></a><span class="sep" aria-hidden="true"> · </span><span data-i18n="footer"></span></footer>
+
+  <div id="fallback" hidden>
+    <h1 data-i18n="fallback.title"></h1>
+    <p data-i18n="fallback.text"></p>
+    <figure><img src="img/1_totalvisning.png" data-i18n-attr="alt: fallback.figures.0.alt"><figcaption data-i18n="fallback.figures.0.caption"></figcaption></figure>
+    <figure><img src="img/2_snitt_nummerert.png" data-i18n-attr="alt: fallback.figures.1.alt"><figcaption data-i18n="fallback.figures.1.caption"></figcaption></figure>
+    <figure><img src="img/3_eksplodert_nummerert.png" data-i18n-attr="alt: fallback.figures.2.alt"><figcaption data-i18n="fallback.figures.2.caption"></figcaption></figure>
+    <figure><img src="img/4_montert.png" data-i18n-attr="alt: fallback.figures.3.alt"><figcaption data-i18n="fallback.figures.3.caption"></figcaption></figure>
+    <figure><img src="img/5_manuell_reserve.png" data-i18n-attr="alt: fallback.figures.4.alt"><figcaption data-i18n="fallback.figures.4.caption"></figcaption></figure>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

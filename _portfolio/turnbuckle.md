@@ -40,12 +40,18 @@ On most sailboats, rig tension is set by feel. Every adjustment means going roun
 ## Key results
 
 - Adjustment stroke of ±30 mm, with 3.175 mm of barrel travel per turn.
-- Design load of 45 kN under sail and 22.6 kN of shroud pretension; it adjusts under load up to 25 kN and is rated for 124 kN.
+- Design load of 45 kN under sail and 22.6 kN of shroud pretension; it adjusts under load up to 25 kN and is designed for an ultimate load of 124 kN.
 - 130 Nm of barrel torque, delivered by a gearmotor that needs 60 Nm, through a 32-tooth ring gear and a 14-tooth pinion.
 - Manual backup with a winch handle that has a free arc of 275° per stroke.
 - 16 numbered parts, shown in an interactive viewer with 8 chapters in Norwegian and English.
 
-## Images
+## 3D model and images
+
+{% include model-viewer.html src="/models/turnbuckle.glb" poster="projects/turnbuckle/unit.webp" alt="Interactive 3D model of the self-adjusting turnbuckle unit" caption="The unit with the housing closed." %}
+
+The full interactive viewer walks through the concept in 8 chapters, with section and exploded views.
+
+[Open the full 3D viewer]({{ '/strekkfisk/' | relative_url }}){: .btn .btn--inverse}
 
 <div class="project-gallery" markdown="0">
 {% include figure.html src="projects/turnbuckle/unit.webp" alt="Render of the motorised turnbuckle unit with the housing closed" caption="The unit with the housing closed." %}
@@ -62,4 +68,4 @@ On most sailboats, rig tension is set by feel. Every adjustment means going roun
 
 ## Links
 
-- [Open the interactive 3D viewer]({{ site.data.links.strekkfisk_viewer }}) (English and Norwegian; drag to rotate, with section and exploded views)
+- [Open the interactive 3D viewer]({{ '/strekkfisk/' | relative_url }}) (English and Norwegian; drag to rotate, with section and exploded views)

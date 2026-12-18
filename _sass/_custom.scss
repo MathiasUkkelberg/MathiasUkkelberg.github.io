@@ -209,3 +209,29 @@
   background-color: var(--global-base-color);
   border-color: var(--global-base-color) !important;
 }
+
+/* Interactive 3D model (model-viewer) on project pages */
+.project-model {
+  margin: 1em 0 1.5em;
+
+  model-viewer {
+    display: block;
+    width: 100%;
+    height: auto; /* override model-viewer's :host height:150px so aspect-ratio applies */
+    aspect-ratio: 16 / 10;
+    max-height: 520px;
+    background: #eef1f4;
+    border: 1px solid var(--global-border-color);
+
+    @media (max-width: 600px) {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  .project-model__caption {
+    margin: 0.4em 0 0;
+    font-size: 0.8em;
+    line-height: 1.4;
+    color: var(--global-text-color);
+  }
+}

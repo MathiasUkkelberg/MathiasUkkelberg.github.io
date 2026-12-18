@@ -1,0 +1,442 @@
+{
+  "_info": "Tall til nettsiden, laget av scripts/export_web.py fra params.py og assembly.py. Ikke rediger for hånd. Koordinater i Z opp og meter, som barna under rotnoden «strekkfisk» i models/strekkfisk.glb. Origo i senter av splittbolten.",
+  "units": {
+    "length": "m",
+    "angle": "deg",
+    "force": "kN",
+    "LEAD_PER_REV": "m per omdreining av løpet (høyre- + venstregjenge)",
+    "WIRE_COMPLIANCE": "m per kN lastendring",
+    "Z_RING, Z_PINION": "antall tenner",
+    "moving.position": "nodens translasjon i glb-filen ved start (m)",
+    "moving.rotation_deg": "nodens rotasjon i glb-filen ved start, XYZ-vinkler (grader)",
+    "moving.slides": "retning delen glir (enhetsvektor), eller null",
+    "HANDLE_ANGLE_FREE": "grader fra +X, midt i den frie buen",
+    "HANDLE_ARC_FREE": "grader fri bue per tak",
+    "loads.HEEL_AT_CAP": "grader krengning",
+    "animation.DEMO_HEEL": "grader krengning i animasjonen",
+    "animation.ADJUST_DEMO_MM": "mm enheten strammer levantet i animasjonen (NB: mm, ikke m)",
+    "keyfigures": "T_DESIGN, GEARMOTOR_TORQUE_REQ og T_HANDLE i Nm, F_ULTIMATE i kN",
+    "rig": "forstag og mastetrim: lengder i m, rake i grader akterover, laster i kN, MASTTOP_PER_MM i mm mastetopp per mm forstag, BACKSTAY_EASE som andel"
+  },
+  "LEAD_PER_REV": 0.003175,
+  "Z_RING": 32,
+  "Z_PINION": 14,
+  "STROKE_TOTAL": 0.06,
+  "axes": {
+    "main": {
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ]
+    },
+    "motor": {
+      "point": [
+        0.0,
+        0.0575,
+        0.0
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "MOTOR_XY": [
+    0.0,
+    0.0575
+  ],
+  "moving": {
+    "barrel": {
+      "rotates_about": "main",
+      "slides": [
+        0,
+        0,
+        1
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.106
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "swage_ref": {
+      "rotates_about": null,
+      "slides": [
+        0,
+        0,
+        1
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.186425
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "gear_ring": {
+      "rotates_about": "main",
+      "slides": null,
+      "position": [
+        0.0,
+        0.0,
+        0.158
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "pinion": {
+      "rotates_about": "motor",
+      "slides": null,
+      "position": [
+        0.0,
+        0.0,
+        0.158
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "encoder_ring": {
+      "rotates_about": "main",
+      "slides": null,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "drive_shaft": {
+      "rotates_about": "motor",
+      "slides": null,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "winch_socket": {
+      "rotates_about": "motor",
+      "slides": null,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "clutch_sleeve": {
+      "rotates_about": "motor",
+      "slides": [
+        0,
+        0,
+        1
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "clutch_knob": {
+      "rotates_about": null,
+      "slides": [
+        0,
+        1,
+        0
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "winch_handle": {
+      "rotates_about": "motor",
+      "slides": null,
+      "position": [
+        0.0,
+        0.0575,
+        0.114
+      ],
+      "rotation_deg": [
+        -0.0,
+        0.0,
+        90.0
+      ]
+    }
+  },
+  "EXPLODE": {
+    "clevis_pin": [
+      0.06,
+      0.0,
+      0.0
+    ],
+    "barrel": [
+      0.0,
+      0.0,
+      0.08
+    ],
+    "encoder_ring": [
+      0.0,
+      0.0,
+      0.06
+    ],
+    "gear_ring": [
+      0.0,
+      0.0,
+      0.08
+    ],
+    "pinion": [
+      0.0,
+      0.0,
+      0.08
+    ],
+    "swage_ref": [
+      0.0,
+      0.0,
+      0.16
+    ],
+    "socket_cap": [
+      0.0,
+      0.0,
+      -0.08
+    ],
+    "winch_socket": [
+      0.0,
+      0.0,
+      -0.04
+    ],
+    "clutch_sleeve": [
+      0.0,
+      0.0,
+      0.14
+    ],
+    "clutch_knob": [
+      0.0,
+      0.04,
+      0.14
+    ],
+    "gearmotor": [
+      0.0,
+      0.0,
+      0.16
+    ],
+    "pcb": [
+      0.0,
+      -0.04,
+      0.0
+    ],
+    "housing_left": [
+      -0.12,
+      0.0,
+      0.0
+    ],
+    "led_window": [
+      -0.12,
+      0.0,
+      0.0
+    ],
+    "housing_right": [
+      0.12,
+      0.0,
+      0.0
+    ]
+  },
+  "CLUTCH_TRAVEL": 0.005,
+  "HANDLE_ANGLE_FREE": 90.0,
+  "HANDLE_ARC_FREE": 275,
+  "labels": [
+    {
+      "number": 1,
+      "name": "Løp",
+      "parts": [
+        "barrel"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Nedre stamme",
+      "parts": [
+        "lower_stem"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Splittbolt",
+      "parts": [
+        "clevis_pin"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Tannkrans",
+      "parts": [
+        "gear_ring"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Tannhjul",
+      "parts": [
+        "pinion"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Girmotor",
+      "parts": [
+        "gearmotor"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Hus (to skall)",
+      "parts": [
+        "housing_left",
+        "housing_right"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Kretskort",
+      "parts": [
+        "pcb"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Enkoderring",
+      "parts": [
+        "encoder_ring"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Strekklapper",
+      "parts": [
+        "strain_gauges"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "LED-vindu",
+      "parts": [
+        "led_window"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Drivaksel",
+      "parts": [
+        "drive_shaft"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Stjernefeste",
+      "parts": [
+        "winch_socket"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Lokk",
+      "parts": [
+        "socket_cap"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Frikoblingshylse",
+      "parts": [
+        "clutch_sleeve"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Frikoblingsknott",
+      "parts": [
+        "clutch_knob"
+      ]
+    }
+  ],
+  "animation": {
+    "DEMO_HEEL": 20,
+    "ADJUST_DEMO_MM": 10
+  },
+  "keyfigures": {
+    "T_DESIGN": 130,
+    "GEARMOTOR_TORQUE_REQ": 59.868421,
+    "F_ULTIMATE": 124.3,
+    "T_HANDLE": 59.868421
+  },
+  "loads": {
+    "_model": "lovart = PRETENSION + k * (F_CAP_SAILING - PRETENSION), le = PRETENSION * (1 - k), k = min(|krengning|, HEEL_AT_CAP) / HEEL_AT_CAP",
+    "PRETENSION": 22.6,
+    "HEEL_AT_CAP": 30,
+    "F_CAP_SAILING": 45.291221,
+    "F_ADJUST_MAX": 25.0,
+    "WIRE_COMPLIANCE": 0.0021
+  },
+  "rig": {
+    "_model": "toppfestet rigg, stiv mast som dreier om dekket: forstag^2 = J^2 + 2 J I sin(rake) + I^2",
+    "I": 19.5,
+    "J": 5.8,
+    "BACKSTAY_BASE": 8.7,
+    "MAST_RAKE_BASE": 1.0,
+    "FORESTAY_LENGTH": 20.441079579,
+    "MASTTOP_PER_MM": 3.524324,
+    "RAKE_MIN": 0.689534,
+    "RAKE_MAX": 1.310951,
+    "MASTTOP_TRAVEL": 0.211459444,
+    "FORESTAY_PRETENSION": 16.95,
+    "BACKSTAY_PRETENSION": 11.727076,
+    "BACKSTAY_EASE": 0.5,
+    "FORESTAY_LOAD_ADJUST": 8.475
+  }
+}

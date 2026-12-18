@@ -1,0 +1,5 @@
+<div class="project-model" markdown="0">
+<script type="module" src="{{ '/assets/model-viewer/4.4.0/model-viewer.min.js' | relative_url }}"></script>
+<model-viewer src="{{ include.src | relative_url }}" poster="{{ include.poster | prepend: '/images/' | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" reveal="auto" camera-controls disable-zoom touch-action="pan-y" shadow-intensity="1" environment-image="neutral"{% if include.orientation %} orientation="{{ include.orientation }}"{% endif %}{% if include.camera_orbit %} camera-orbit="{{ include.camera_orbit }}"{% endif %}{% if include.exposure %} exposure="{{ include.exposure }}"{% endif %}></model-viewer>
+<p class="project-model__caption">{{ include.caption }} Drag to rotate.</p>
+</div>
