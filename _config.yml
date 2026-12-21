@@ -14,6 +14,7 @@ title_separator          : "-"
 name                     : &name "Mathias Ukkelberg"
 description              : &description "Engineering portfolio of Mathias Ukkelberg, MSc student in Marine Technology at NTNU: underwater hardware projects, pressure housings, parametric CAD and AI-assisted engineering."
 url                      : https://mathiasukkelberg.github.io
+site_origin              : "https://mathiasukkelberg.github.io"   # absolute origin for SEO/social meta (seo.html only)
 baseurl                  : "" # must stay empty: this is a user site
 repository               : "MathiasUkkelberg/MathiasUkkelberg.github.io"
 
@@ -79,8 +80,8 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : og-image.png   # Social media default site image (lives in /images/)
-og_description           : *description # Social media default site image description
+og_image                 : "og/home.jpg"   # Social media default card (lives in /images/)
+og_image_alt             : "Mathias Ukkelberg, Marine Technology student at NTNU, with a CAD render of the DPV underwater scooter"
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -162,6 +163,7 @@ kramdown:
 collections:
   portfolio:
     output: true
+    sort_by: order
     permalink: /projects/:path/
 
 

@@ -24,7 +24,7 @@ Dive Explorer (dykkekart) is a web map for finding dive sites, wrecks and wildli
 
 Co-created with Tor Markus Tønnessen as an equal 50/50 partnership: we shared the concept, development and documentation.
 
-[Tor's page for this project]({{ site.data.links.tor.projects }}{{ page.tor_slug }}) (Norwegian)
+[Tor's page for this project]({{ site.data.links.tor.projects }}{{ page.tor_slug }})
 
 ## Problem
 
@@ -56,5 +56,5 @@ Information about where to dive in the fjord is spread out. Dive sites, wreck po
 
 ## Links
 
-- [Tor's page for this project]({{ site.data.links.tor.projects }}{{ page.tor_slug }}) (Norwegian)
+- [Tor's page for this project]({{ site.data.links.tor.projects }}{{ page.tor_slug }})
 - [Open the dive map]({{ site.data.links.tor.dive_map }}) (Norwegian)

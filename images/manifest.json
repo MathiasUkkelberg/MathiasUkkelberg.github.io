@@ -7,6 +7,9 @@ permalink: /images/manifest.json
 	"short_name": {{ site.name | jsonify }},
 	"description": {{ site.description | jsonify }},
 	"start_url": "{{ site.baseurl | default: '/' }}",
+	"theme_color": "#ffffff",
+	"background_color": "#ffffff",
+	"display": "browser",
 	"lang": {{ site.locale | default: "en" | jsonify }},
 	"icons": [
 		{

@@ -49,7 +49,7 @@ Commercial technical-diving scooters cost NOK 15,000–130,000 and are rated for
 
 ## 3D model and images
 
-{% include model-viewer.html src="/models/dpv-rev-a2.glb" poster="projects/dpv/rev-a2-render.webp" alt="Interactive 3D model of the DPV rev A2" orientation="0deg -90deg 0deg" caption="CAD start model rev A2 (32 parts)." %}
+{% include model-viewer.html src="/models/dpv-rev-a2.glb" poster="projects/dpv/model-poster.webp" alt="Interactive 3D model of the DPV rev A2" orientation="0deg -90deg 0deg" caption="CAD start model rev A2 (32 parts)." %}
 
 {% include figure.html src="projects/dpv/rev-a2-render.webp" alt="CAD render of the DPV rev A2: orange printed nose, grey PVC pressure tube, black handle with red trigger, white POM rear plug and orange nozzle" caption="Start model rev A2 (typical dimensions)." %}
 

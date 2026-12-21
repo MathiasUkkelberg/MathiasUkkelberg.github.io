@@ -8,6 +8,17 @@
 .page__footer {
   position: relative;
   bottom: auto;
+  color: var(--global-text-color);
+
+  a,
+  .page__footer-follow li,
+  .page__footer-follow a {
+    color: var(--global-text-color);
+  }
+
+  .page__footer-copyright a {
+    text-decoration: underline;
+  }
 }
 
 /* Card grid */
@@ -199,12 +210,14 @@
 .page__content .btn:hover {
   text-decoration: none;
 }
-.page__content .btn--inverse {
+.page__content .btn--inverse,
+.author__urls-wrapper .btn--inverse {
   color: var(--global-text-color) !important;
   border: 1px solid var(--global-text-color) !important;
   background-color: transparent;
 }
-.page__content .btn--inverse:hover {
+.page__content .btn--inverse:hover,
+.author__urls-wrapper .btn--inverse:hover {
   color: #fff !important;
   background-color: var(--global-base-color);
   border-color: var(--global-base-color) !important;
@@ -228,10 +241,120 @@
     }
   }
 
+  /* model-rendered poster is 16:10; let the panel colour show around it */
+  model-viewer {
+    --poster-color: transparent;
+  }
+
   .project-model__caption {
     margin: 0.4em 0 0;
     font-size: 0.8em;
     line-height: 1.4;
     color: var(--global-text-color);
   }
+}
+
+/* ==========================================================================
+   Phase 4: contrast, mobile nav, figures, card title levels, project pager
+   ========================================================================== */
+
+/* Light-theme link colour with AA contrast (5.3:1 on white, 4.8:1 on the
+   footer grey). Dark mode keeps its own values: html[data-theme="dark"]
+   outranks :root. */
+:root {
+  --global-link-color: #2a7489;
+  --global-link-color-hover: #1d5566;
+  --global-link-color-visited: #2a7489;
+}
+
+/* Mobile nav: tighter margins so name, Projects, CV and the toggle fit */
+@media (max-width: 599px) {
+  .greedy-nav a,
+  .greedy-nav #theme-toggle > button {
+    margin: 0 0.5rem;
+  }
+
+  .masthead__menu-item--lg {
+    padding-right: 0.5em;
+  }
+}
+
+/* Figures and captions */
+.project-figure figcaption,
+.project-model__caption {
+  font-family: inherit;
+}
+
+.project-figure img {
+  max-height: 600px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.page__content > .project-figure figcaption {
+  text-align: center;
+}
+
+/* Card titles: h2 on /projects/, h3 under "Featured projects" on About */
+.project-card h2.project-card__title,
+.project-card h3.project-card__title {
+  margin: 0 0 0.4em;
+  padding: 0;
+  border: 0;
+  font-size: 1.05em;
+  line-height: 1.3;
+}
+
+/* Previous / next project pager */
+.project-pager {
+  clear: both; /* sits after the floated .page__content; a grid would shrink beside it */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2em 0 0.5em;
+
+  @media (max-width: 599px) {
+    grid-template-columns: 1fr;
+
+    .project-pager__spacer {
+      display: none;
+    }
+  }
+}
+
+.project-pager .project-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: 0.8em 1em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 6px;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    border-color: var(--global-link-color);
+    text-decoration: none;
+  }
+}
+
+.project-pager .project-pager__link--next {
+  text-align: right;
+}
+
+.project-pager .project-pager__label {
+  font-size: 0.8em;
+  color: var(--global-text-color);
+}
+
+.project-pager .project-pager__title {
+  font-weight: 600;
+  color: var(--global-link-color);
+}
+
+.project-pager__all {
+  clear: both;
+  text-align: center;
+  font-size: 0.9em;
 }

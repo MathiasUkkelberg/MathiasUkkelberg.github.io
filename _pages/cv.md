@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "CV"
+description: "CV of Mathias Ukkelberg: MSc Marine Technology at NTNU, Telemark Battalion reconnaissance, squad leader in His Majesty the King's Guard, skills and projects."
 permalink: /cv/
 author_profile: true
 redirect_from:

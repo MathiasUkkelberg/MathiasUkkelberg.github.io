@@ -5,7 +5,7 @@ collection: portfolio
 order: 2
 status: "Concept rev A0 · not pressure-tested"
 credit: "Diving · co-created with Tor Markus Tønnessen"
-tags: ["Pressure housing", "Thermal design", "Battery safety", "Fusion"]
+tags: ["Pressure housing", "Thermal design", "Battery safety", "Fusion 360"]
 tor_slug: "dykkelykt"
 header:
   teaser: "projects/dive-light/teaser.webp"

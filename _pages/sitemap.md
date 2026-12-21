@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Sitemap"
+description: "All pages on the engineering portfolio of Mathias Ukkelberg: About, Projects, CV and the seven project pages."
 permalink: /sitemap/
 author_profile: true
 ---

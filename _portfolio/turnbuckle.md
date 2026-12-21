@@ -47,7 +47,7 @@ On most sailboats, rig tension is set by feel. Every adjustment means going roun
 
 ## 3D model and images
 
-{% include model-viewer.html src="/models/turnbuckle.glb" poster="projects/turnbuckle/unit.webp" alt="Interactive 3D model of the self-adjusting turnbuckle unit" caption="The unit with the housing closed." %}
+{% include model-viewer.html src="/models/turnbuckle.glb" poster="projects/turnbuckle/model-poster.webp" alt="Interactive 3D model of the self-adjusting turnbuckle unit" camera_orbit="-35deg 80deg auto" caption="Parametric build123d model with the housing closed." %}
 
 The full interactive viewer walks through the concept in 8 chapters, with section and exploded views.
 

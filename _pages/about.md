@@ -1,6 +1,7 @@
 ---
 permalink: /
 title: "Marine Technology student at NTNU"
+description: "Portfolio of Mathias Ukkelberg, Marine Technology student at NTNU: underwater hardware projects, pressure housings, parametric CAD and AI-assisted engineering."
 author_profile: true
 redirect_from:
   - /about/

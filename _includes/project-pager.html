@@ -1,0 +1,7 @@
+{%- if page.previous or page.next -%}
+<nav class="project-pager" aria-label="More projects">
+{%- if page.previous -%}<a class="project-pager__link project-pager__link--prev" href="{{ page.previous.url | relative_url }}"><span class="project-pager__label">← Previous project</span><span class="project-pager__title">{{ page.previous.title }}</span></a>{%- else -%}<span class="project-pager__spacer"></span>{%- endif -%}
+{%- if page.next -%}<a class="project-pager__link project-pager__link--next" href="{{ page.next.url | relative_url }}"><span class="project-pager__label">Next project →</span><span class="project-pager__title">{{ page.next.title }}</span></a>{%- endif -%}
+</nav>
+{%- endif -%}
+<p class="project-pager__all"><a href="{{ '/projects/' | relative_url }}">All projects</a></p>

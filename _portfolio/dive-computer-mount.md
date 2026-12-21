@@ -18,13 +18,13 @@ teaser_alt: "Dive computer on a wrist with the 3D-printed mount"
 
 ## Summary
 
-A small 3D-printed hinge part that fits into the original strap lug of a Galileo Luna dive computer and holds it on the wrist with elastic cord instead of a fixed strap. It replaces an expensive spare part with a cheap print, and it is designed to follow drysuit compression, which a fixed strap can't.
+A small 3D-printed hinge part that fits into the original strap lug of a Scubapro Galileo Luna dive computer and holds it on the wrist with elastic cord instead of a fixed strap. It replaces an expensive spare part with a cheap print, and it is designed to follow drysuit compression, which a fixed strap can't.
 
 ## My role
 
 Co-created with Tor Markus Tønnessen as an equal 50/50 partnership: we shared the concept, CAD, prototyping and documentation.
 
-[Tor's page for this project]({{ site.data.links.tor.projects }}{{ page.tor_slug }}) (Norwegian)
+[Tor's page for this project]({{ site.data.links.tor.projects }}{{ page.tor_slug }})
 
 ## Problem
 
@@ -61,5 +61,5 @@ A used Galileo Luna had a broken strap, and an original replacement strap costs 
 
 ## Links
 
-- [Tor's page for this project]({{ site.data.links.tor.projects }}{{ page.tor_slug }}) (Norwegian)
+- [Tor's page for this project]({{ site.data.links.tor.projects }}{{ page.tor_slug }})
 - [Project report with photos and CAD views (PDF)]({{ site.data.links.tor.mount_report }}) (Norwegian)

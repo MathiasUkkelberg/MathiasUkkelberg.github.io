@@ -1,4 +1,4 @@
-# Workflow for building and deploying an Academic Pages / Jekyll site to GitHub Pages
+# Build mathiasukkelberg.github.io with Jekyll and deploy it to GitHub Pages
 name: Deploy site to GitHub Pages
 
 on:
